@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aesthetic Events and Caterers</title>
+  <meta name="description" content="Aesthetic Events and Caterers — vibrant, premium event planning, décor, and catering for any occasion." />
+
+  <style>
+    :root{
+      --bg:#07070a;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.03);
+      --text:#f6f6f8;
+      --muted:#b9b9c3;
+      --gold:#d4af37;
+      --gold2:#b9901b;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 24px 60px rgba(0,0,0,.55);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 700px at 12% 8%, rgba(212,175,55,.22), transparent 60%),
+        radial-gradient(900px 600px at 85% 0%, rgba(255,255,255,.08), transparent 55%),
+        radial-gradient(900px 700px at 85% 65%, rgba(212,175,55,.12), transparent 55%),
+        linear-gradient(180deg, #050507, var(--bg) 30%, #060608);
+      color:var(--text);
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .muted{color:var(--muted)}
+    .divider{height:1px; background:var(--line); margin:18px 0}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(16px);
+      background:rgba(7,7,10,.62);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:240px}
+    .logo-badge{
+      width:44px; height:44px; border-radius:16px;
+      background:
+        radial-gradient(120px 90px at 30% 20%, rgba(212,175,55,.35), rgba(212,175,55,.08)),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(212,175,55,.35);
+      display:grid; place-items:center;
+      box-shadow: 0 18px 40px rgba(212,175,55,.14);
+      font-weight:900; letter-spacing:.6px;
+      color:var(--gold);
+    }
+    .brand h1{font-size:14px; margin:0; letter-spacing:.35px}
+    .brand p{margin:0; font-size:12px; color:var(--muted)}
+    .links{display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{
+      font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+    }
+    .links a:hover{color:var(--text); background:rgba(255,255,255,.05)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:16px;
+      background:linear-gradient(180deg, rgba(212,175,55,.98), rgba(185,144,27,.98));
+      color:#111; font-weight:800; font-size:13px;
+      border:1px solid rgba(212,175,55,.35);
+      box-shadow: 0 18px 50px rgba(212,175,55,.18);
+      white-space:nowrap;
+    }
+    .btn.secondary{
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+
+    /* HERO */
+    .hero{padding:54px 0 18px; position:relative}
+    .hero:before{
+      content:"";
+      position:absolute; inset:-180px -120px auto -120px;
+      height:340px;
+      background:
+        radial-gradient(500px 220px at 20% 60%, rgba(212,175,55,.20), transparent 70%),
+        radial-gradient(520px 240px at 70% 30%, rgba(255,255,255,.10), transparent 70%);
+      filter: blur(0px);
+      pointer-events:none;
+      opacity:.95;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:22px;
+      align-items:stretch;
+      position:relative;
+      z-index:1;
+    }
+    .chip{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      border:1px solid rgba(212,175,55,.28);
+      background:rgba(212,175,55,.10);
+      color:var(--gold);
+      font-weight:750;
+      font-size:12px;
+    }
+    .hero h2{
+      margin:14px 0 10px;
+      font-size:46px;
+      line-height:1.03;
+      letter-spacing:-.9px;
+    }
+    .hero h2 span{color:var(--gold)}
+    .hero p{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:15px;
+      max-width:58ch;
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    /* Visual collage (more vibrant) */
+    .collage{
+      padding:16px;
+      display:grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap:12px;
+      min-height:340px;
+    }
+    .shot{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(600px 220px at 30% 20%, rgba(212,175,55,.20), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      position:relative;
+      overflow:hidden;
+    }
+    .shot:after{
+      content:"Add a photo here (replace the background-image)";
+      position:absolute; left:14px; bottom:14px; right:14px;
+      font-size:12px; color:rgba(255,255,255,.62);
+      border-top:1px dashed rgba(255,255,255,.22);
+      padding-top:10px;
+    }
+    /* You can replace these with real images later */
+    .shot.big{
+      background:
+        linear-gradient(120deg, rgba(212,175,55,.20), rgba(255,255,255,.06)),
+        radial-gradient(700px 300px at 15% 20%, rgba(212,175,55,.18), transparent 60%),
+        radial-gradient(600px 260px at 80% 80%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      min-height:300px;
+    }
+    .shot.small{
+      min-height:144px;
+      background:
+        radial-gradient(450px 220px at 10% 10%, rgba(212,175,55,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    }
+    .mini-grid{display:grid; grid-template-rows: 1fr 1fr; gap:12px}
+
+    .hero-badges{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;
+    }
+    .pill{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.20);
+      color:var(--text);
+    }
+
+    /* Marquee */
+    .marquee{
+      margin-top:18px;
+      border:1px solid rgba(212,175,55,.22);
+      background:rgba(212,175,55,.07);
+      border-radius:16px;
+      overflow:hidden;
+      position:relative;
+    }
+    .marquee .track{
+      display:flex;
+      gap:28px;
+      padding:10px 14px;
+      white-space:nowrap;
+      animation: scroll 22s linear infinite;
+      color:rgba(212,175,55,.95);
+      font-weight:800;
+      font-size:12px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+    }
+    @keyframes scroll{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+
+    /* Sections */
+    .section{padding:38px 0}
+    .section h3{
+      margin:0 0 8px;
+      font-size:28px;
+      letter-spacing:-.35px;
+    }
+    .section p.lead{margin:0 0 18px; color:var(--muted)}
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px}
+    .feature{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      position:relative;
+      overflow:hidden;
+    }
+    .feature:before{
+      content:"";
+      position:absolute; inset:-60px -60px auto auto;
+      width:160px; height:160px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(212,175,55,.22), transparent 60%);
+      pointer-events:none;
+    }
+    .feature .icon{
+      width:40px; height:40px; border-radius:16px;
+      display:grid; place-items:center;
+      border:1px solid rgba(212,175,55,.30);
+      background:rgba(212,175,55,.10);
+      color:var(--gold);
+      margin-bottom:10px;
+      font-weight:900;
+    }
+    .feature h4{margin:0 0 6px}
+    .feature p{margin:0; color:var(--muted); font-size:13px}
+
+    /* Packages */
+    .packages .pkg{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      display:flex; flex-direction:column; gap:12px;
+      position:relative;
+      overflow:hidden;
+    }
+    .packages .pkg:before{
+      content:"";
+      position:absolute; inset:-80px auto auto -80px;
+      width:200px; height:200px; border-radius:999px;
+      background: radial-gradient(circle at 40% 40%, rgba(212,175,55,.18), transparent 60%);
+      pointer-events:none;
+    }
+    .pkg .tag{
+      display:inline-flex; align-self:flex-start;
+      font-size:12px; color:var(--gold);
+      padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(212,175,55,.22);
+      background:rgba(212,175,55,.08);
+    }
+    .pkg h4{margin:0}
+    .price{font-size:22px; font-weight:900; letter-spacing:-.3px}
+    .price small{font-size:12px; color:var(--muted); font-weight:700}
+    ul.clean{margin:0; padding-left:16px; color:var(--muted); font-size:13px}
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:10px;
+    }
+    .ph{
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(600px 200px at 20% 0%, rgba(212,175,55,.16), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      min-height:120px;
+      overflow:hidden;
+      position:relative;
+    }
+    .ph:after{
+      content:"Drop in your photo";
+      position:absolute; inset:auto 12px 12px 12px;
+      color:rgba(255,255,255,.62);
+      font-size:12px;
+      border-top:1px dashed rgba(255,255,255,.22);
+      padding-top:10px;
+    }
+    .ph.big{grid-column: span 7; min-height:260px}
+    .ph.med{grid-column: span 5; min-height:260px}
+    .ph.sm{grid-column: span 4}
+
+    /* Testimonials */
+    .testi{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+    .testi p{margin:0 0 10px; color:var(--muted)}
+    .testi b{display:block}
+
+    /* FAQ */
+    .faq details{
+      padding:14px 16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      border-radius:16px;
+    }
+    .faq details + details{margin-top:10px}
+    .faq summary{cursor:pointer; font-weight:800}
+    .faq p{margin:10px 0 0; color:var(--muted); font-size:13px}
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    form{display:grid; gap:10px}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .note{color:var(--muted); font-size:12px; margin-top:8px}
+
+    /* Footer */
+    .footer{
+      padding:26px 0 38px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    /* WhatsApp floating button */
+    .float-wa{
+      position:fixed; right:16px; bottom:16px; z-index:60;
+      display:flex; gap:10px; align-items:center;
+      padding:12px 14px; border-radius:999px;
+      background:linear-gradient(180deg, rgba(212,175,55,.98), rgba(185,144,27,.98));
+      color:#111; font-weight:900;
+      border:1px solid rgba(212,175,55,.35);
+      box-shadow: 0 18px 55px rgba(212,175,55,.20);
+    }
+    .float-wa small{font-weight:850}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      .links{display:none}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .hero h2{font-size:38px}
+      .ph.big,.ph.med,.ph.sm{grid-column: span 12}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="logo-badge">AE</div>
+        <div>
+          <h1>Aesthetic Events and Caterers</h1>
+          <p>Event styling • Planning • Catering</p>
+        </div>
+      </div>
+
+      <nav class="links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn" href="#contact">Get a Quote</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="chip">✨ Vibrant luxury aesthetics • For any event</div>
+          <h2>We design <span>stunning moments</span> — and serve them beautifully.</h2>
+          <p>
+            Aesthetic Events and Caterers brings bold, premium styling and delicious catering to weddings,
+            birthdays, corporate functions, baby showers, private dinners and more.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Request a Quote</a>
+            <a class="btn secondary" href="#gallery">See Visuals</a>
+          </div>
+
+          <div class="hero-badges">
+            <span class="pill">Weddings</span>
+            <span class="pill">Corporate</span>
+            <span class="pill">Birthdays</span>
+            <span class="pill">Baby Showers</span>
+            <span class="pill">Catering</span>
+            <span class="pill">Décor</span>
+          </div>
+
+          <div class="marquee" aria-hidden="true">
+            <div class="track">
+              <span>✨ Premium Styling</span>
+              <span>•</span>
+              <span>🍽️ Catering & Service</span>
+              <span>•</span>
+              <span>🎈 Birthdays & Celebrations</span>
+              <span>•</span>
+              <span>💼 Corporate Functions</span>
+              <span>•</span>
+              <span>💍 Weddings</span>
+              <span>•</span>
+              <span>✨ Premium Styling</span>
+              <span>•</span>
+              <span>🍽️ Catering & Service</span>
+              <span>•</span>
+              <span>🎈 Birthdays & Celebrations</span>
+              <span>•</span>
+              <span>💼 Corporate Functions</span>
+              <span>•</span>
+              <span>💍 Weddings</span>
+              <span>•</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: vibrant visuals collage -->
+        <div class="card">
+          <div class="collage">
+            <div class="shot big"></div>
+            <div class="mini-grid">
+              <div class="shot small"></div>
+              <div class="shot small"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <h3>About Aesthetic</h3>
+        <p class="lead">
+          We’re a full-service events + catering brand focused on vibrant presentation, smooth coordination,
+          and a premium guest experience — from setup to service.
+        </p>
+
+        <div class="grid-3">
+          <div class="feature">
+            <div class="icon">01</div>
+            <h4>Consult & Plan</h4>
+            <p>We confirm your vision, venue needs, timings and budget — then build a clear plan.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">02</div>
+            <h4>Design & Style</h4>
+            <p>Décor concepts, colour palettes, table styling, florals and photo-ready finishing.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">03</div>
+            <h4>Cater & Serve</h4>
+            <p>Quality menus, buffet/plated service, staff coordination and guest care.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <h3>Services</h3>
+        <p class="lead">Pick what you need, or let us handle everything end-to-end.</p>
+
+        <div class="grid-3">
+          <div class="feature">
+            <div class="icon">✦</div>
+            <h4>Event Planning</h4>
+            <p>Run sheets, supplier coordination, setup supervision and guest-flow management.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">✦</div>
+            <h4>Décor & Styling</h4>
+            <p>Backdrops, table settings, draping, centrepieces, lighting and feature corners.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">✦</div>
+            <h4>Catering</h4>
+            <p>Buffets, platters, corporate catering, private dinners and on-site service staff.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="section packages" id="packages">
+      <div class="wrap">
+        <h3>Packages</h3>
+        <p class="lead">Example packages — we can customise based on your event size and needs.</p>
+
+        <div class="grid-3">
+          <div class="pkg">
+            <span class="tag">Starter</span>
+            <h4>Essential Styling</h4>
+            <div class="price">From R_____ <small>/ event</small></div>
+            <ul class="clean">
+              <li>Basic décor setup</li>
+              <li>Table styling</li>
+              <li>Backdrop option</li>
+              <li>Setup + breakdown</li>
+            </ul>
+            <a class="btn secondary" href="#contact">Enquire</a>
+          </div>
+
+          <div class="pkg" style="border-color: rgba(212,175,55,.26);">
+            <span class="tag">Most popular</span>
+            <h4>Full Event Experience</h4>
+            <div class="price">From R_____ <small>/ event</small></div>
+            <ul class="clean">
+              <li>Planning + décor + coordination</li>
+              <li>Premium table setting</li>
+              <li>Backdrop + feature corner</li>
+              <li>On-site supervisor</li>
+            </ul>
+            <a class="btn" href="#contact">Get a Quote</a>
+          </div>
+
+          <div class="pkg">
+            <span class="tag">Premium</span>
+            <h4>Luxury + Catering</h4>
+            <div class="price">From R_____ <small>/ per person</small></div>
+            <ul class="clean">
+              <li>Full styling and setup</li>
+              <li>Buffet or plated menu</li>
+              <li>Service staff (optional)</li>
+              <li>Custom upgrades (bar/dessert table)</li>
+            </ul>
+            <a class="btn secondary" href="#contact">Enquire</a>
+          </div>
+        </div>
+        <p class="note">Tip: Replace “R_____” with real pricing or keep it quote-based.</p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <h3>Gallery</h3>
+        <p class="lead">Add your real event photos later — these placeholders show a vibrant layout.</p>
+
+        <div class="gallery">
+          <div class="ph big"></div>
+          <div class="ph med"></div>
+          <div class="ph sm"></div>
+          <div class="ph sm"></div>
+          <div class="ph sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <div class="wrap">
+        <h3>What clients say</h3>
+        <p class="lead">Replace with real reviews when you’re ready.</p>
+
+        <div class="grid-3">
+          <div class="testi">
+            <p>“The styling was stunning and everything was on time. Very professional.”</p>
+            <b>Client Name</b>
+            <span class="muted">Birthday Celebration</span>
+          </div>
+          <div class="testi">
+            <p>“The food was amazing and the setup looked premium. Guests loved it.”</p>
+            <b>Client Name</b>
+            <span class="muted">Private Dinner</span>
+          </div>
+          <div class="testi">
+            <p>“Clear communication, smooth coordination, and a beautiful finish.”</p>
+            <b>Client Name</b>
+            <span class="muted">Corporate Event</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq">
+      <div class="wrap">
+        <h3>FAQ</h3>
+        <p class="lead">Quick answers to common questions.</p>
+
+        <details>
+          <summary>How far in advance should I book?</summary>
+          <p>Ideally 2–6 weeks in advance, but we can assist with urgent bookings depending on availability.</p>
+        </details>
+        <details>
+          <summary>Do you travel outside Mahikeng?</summary>
+          <p>Yes — travel and logistics are quoted depending on distance and setup requirements.</p>
+        </details>
+        <details>
+          <summary>Do you offer catering only?</summary>
+          <p>Yes. You can book catering on its own, or as part of a full-service package.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <h3>Contact & Quotes</h3>
+        <p class="lead">Send your event details and we’ll respond with a tailored quote.</p>
+
+        <div class="contact">
+          <div class="card" style="padding:18px;">
+            <h4 style="margin:0 0 10px;">Request a quote</h4>
+
+            <!-- Email draft + WhatsApp helper -->
+            <form id="quoteForm">
+              <input required name="name" placeholder="Your name" />
+              <input required name="phone" placeholder="Phone / WhatsApp number" />
+              <select name="eventType" required>
+                <option value="" disabled selected>Event type</option>
+                <option>Wedding</option>
+                <option>Birthday</option>
+                <option>Baby Shower</option>
+                <option>Corporate</option>
+                <option>Graduation</option>
+                <option>Other</option>
+              </select>
+              <div class="grid-2">
+                <input name="date" placeholder="Event date (e.g. 04/04/2026)" />
+                <input name="guests" placeholder="Estimated guests (e.g. 80)" />
+              </div>
+              <input name="venue" placeholder="Venue / Location" />
+              <textarea name="notes" placeholder="Tell us what you need (decor, catering, colours, theme, budget)..."></textarea>
+
+              <button class="btn" type="submit">Send Quote Request (Email)</button>
+              <button class="btn secondary" type="button" id="waQuoteBtn">Send on WhatsApp</button>
+
+              <p class="note">Email goes to <b>Aeevents@gmail.com</b>. WhatsApp goes to <b>079 021 6391</b>.</p>
+            </form>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h4 style="margin:0 0 10px;">Business details</h4>
+            <p class="muted" style="margin:0 0 14px;">
+              Tap WhatsApp for fastest response. We can also quote via email.
+            </p>
+
+            <div class="feature" style="margin-bottom:12px;">
+              <h4 style="margin:0 0 6px;">📍 Location</h4>
+              <p style="margin:0;" class="muted">Mahikeng, North West (Travel available)</p>
+            </div>
+
+            <div class="feature" style="margin-bottom:12px;">
+              <h4 style="margin:0 0 6px;">📞 WhatsApp</h4>
+              <p style="margin:0;" class="muted">079 021 6391</p>
+            </div>
+
+            <div class="feature" style="margin-bottom:12px;">
+              <h4 style="margin:0 0 6px;">✉️ Email</h4>
+              <p style="margin:0;" class="muted">Aeevents@gmail.com</p>
+            </div>
+
+            <div class="feature">
+              <h4 style="margin:0 0 6px;">🕒 Hours</h4>
+              <p style="margin:0;" class="muted">Mon–Sat: 09:00–18:00</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="wrap" style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>
+          <b style="color:var(--text);">Aesthetic Events and Caterers</b><br />
+          <span class="muted">Professional styling • planning • catering</span>
+        </div>
+        <div class="muted">
+          © <span id="year"></span> Aesthetic Events and Caterers. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="float-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+    WhatsApp <small>Enquiries</small>
+  </a>
+
+  <script>
+    // ✅ Your details (already set)
+    const BUSINESS_EMAIL = "Aeevents@gmail.com";
+    // WhatsApp must be in international format (no spaces, no leading 0)
+    // 079 021 6391 -> +27 79 021 6391 -> 27790216391
+    const WHATSAPP_NUMBER = "27790216391";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function buildQuoteMessage(form){
+      const data = new FormData(form);
+      const lines = [
+        "Hi Aesthetic Events and Caterers — I’d like to request a quote:",
+        "",
+        `Name: ${data.get("name")}`,
+        `Phone/WhatsApp: ${data.get("phone")}`,
+        `Event Type: ${data.get("eventType")}`,
+        `Event Date: ${data.get("date") || "-"}`,
+        `Guests: ${data.get("guests") || "-"}`,
+        `Venue/Location: ${data.get("venue") || "-"}`,
+        "",
+        `Notes: ${data.get("notes") || "-"}`
+      ];
+      return lines.join("\n");
+    }
+
+    // Floating WhatsApp button
+    const waBtn = document.getElementById("waBtn");
+    waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Aesthetic Events and Caterers — I’d like to request a quote. Please assist.")}`;
+
+    // Email form submission
+    const form = document.getElementById("quoteForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subject = encodeURIComponent("Quote Request — Aesthetic Events and Caterers");
+      const body = encodeURIComponent(buildQuoteMessage(form));
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    // WhatsApp quote button
+    document.getElementById("waQuoteBtn").addEventListener("click", () => {
+      // Basic required checks
+      const name = form.querySelector('input[name="name"]').value.trim();
+      const phone = form.querySelector('input[name="phone"]').value.trim();
+      const type = form.querySelector('select[name="eventType"]').value;
+      if(!name || !phone || !type){
+        alert("Please fill in: Name, Phone/WhatsApp, and Event type.");
+        return;
+      }
+      const msg = buildQuoteMessage(form);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+  </script>
+</body>
+</html>
